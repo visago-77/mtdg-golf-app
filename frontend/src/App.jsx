@@ -442,15 +442,6 @@ function App() {
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-info">
-            <h3>Asistentes Totales</h3>
-            <div className="stat-number">{totalAttendees}</div>
-          </div>
-          <div className="stat-icon">
-            <Users size={24} />
-          </div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-info">
             <h3>Jugadores Inscritos</h3>
             <div className="stat-number">{totalPlayers}</div>
           </div>

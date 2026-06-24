@@ -1,78 +1,600 @@
 {
   "players": [
     {
-      "id": "player_gww6jgqcd",
-      "name": "Juan Perez Gomez",
+      "id": "player_jqtr8tanm",
+      "name": "Jorge Cerezo Martín",
       "role": "jugador",
       "golfServices": "Buggy",
-      "teamId": null,
+      "teamId": "team_e2hmjle7y",
       "isRegistered": true
     },
     {
-      "id": "player_vytops56q",
-      "name": "Diego Lopez Garcia",
+      "id": "player_bojgra6pe",
+      "name": "Patricia Gutiérrez Carande",
       "role": "jugador",
       "golfServices": "Buggy",
-      "teamId": null,
+      "teamId": "team_e2hmjle7y",
       "isRegistered": true
     },
     {
-      "id": "player_myhi54j8r",
-      "name": "Carlos Sanz Martin",
-      "role": "jugador",
-      "golfServices": "Buggy",
-      "teamId": null,
-      "isRegistered": true
-    },
-    {
-      "id": "player_80elny0dh",
-      "name": "Luis Fernandez Ruiz",
-      "role": "jugador",
-      "golfServices": "Buggy",
-      "teamId": null,
-      "isRegistered": true
-    },
-    {
-      "id": "player_hvqvczucc",
-      "name": "Roberto Alvarez Torres",
+      "id": "player_1xxr6zz2n",
+      "name": "Victor Villas Torrubia",
       "role": "jugador",
       "golfServices": "",
       "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_7okgctm4t",
-      "name": "Sofia Jimenez Sanchez",
+      "id": "player_8vus7u9rp",
+      "name": "Rosa Caja Santiago",
       "role": "jugador",
       "golfServices": "",
       "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_8fgduwijj",
-      "name": "Manuel Diaz Fernandez",
+      "id": "player_luasw122g",
+      "name": "Jose Dominguez Abasolo",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_fzycut5fv",
+      "name": "Maria Concepcion Casado De Dios",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_jro3chiyw",
+      "name": "Leticia Nicolás Nicolás",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_qwtd73ecy",
+      "name": "ANTONIO PEREZ RAMIREZ",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_fxl8310kf",
+      "name": "Juan Rico Ordás",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_eu3m1gk1b",
+      "name": "Óscar Díaz García",
       "role": "jugador",
       "golfServices": "",
       "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_qossrlh9b",
-      "name": "Laura Marcos Gomez",
+      "id": "player_wdzhjx87z",
+      "name": "Jesús García Callejo",
       "role": "jugador",
       "golfServices": "Buggy",
       "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_bin9gvisy",
-      "name": "Pablo Iglesias Moreno",
+      "id": "player_fktbj8el6",
+      "name": "Gonzalo García Callejo",
       "role": "jugador",
       "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_duqmszb5a",
+      "name": "Ismael Gómez del Barrio",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_xi80y37qu",
+      "name": "Rosa Molino de Lago",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_fmgbxkhy3",
+      "name": "Jose Anteonio Perez Ledesma",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_m5fpuwcgv",
+      "name": "Felipe Contreras Fernandez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_uoz17ai28",
+      "name": "Pilar Herranz Palomo",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_mmq9ozmgb",
+      "name": "Alvaro Montiel",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_n9lipr2g4",
+      "name": "Fernando Montiel Garcia",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_zy11bavdo",
+      "name": "JOSE PEDRO NIETO VICENTE",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_ohwv3wi1v",
+      "name": "Enrique Borras Montaner",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_42tmvip5o",
+      "name": "Maria Jose Garcia Del Villar",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_lr0f6l4zb",
+      "name": "Alberto Perez Jaime",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_hkpdn0clw",
+      "name": "EDUARDO RAMÍREZ ROSA",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_5ih1v5x4m",
+      "name": "Jose Maria Gonzalez Garcia",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_h54hhtuhz",
+      "name": "Alfredo Vallina Aller",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_gohqzm1j1",
+      "name": "Mercedes García Vega",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_2qihme609",
+      "name": "Bernardino González Alvarez",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_kvzlsiu2i",
+      "name": "Borja Martin Sánchez Gonzalez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_x5fmk74f7",
+      "name": "Gerardo Sánchez Alvarez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_s16ca9yz5",
+      "name": "carlos alferez piquer",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_fjg7ez8gg",
+      "name": "carlos alferez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_arzg3v92n",
+      "name": "Carmen Tapia Puche",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_g4468givx",
+      "name": "Celestino Lopez Gonzalo",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_d0sw50bfs",
+      "name": "Carmen Franco Gonzalez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_t5kv6clo9",
+      "name": "Javier Guerediaga Madariaga",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_hwnkw8fpl",
+      "name": "Víctor-Javier Armillas Pérez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_519cgu95x",
+      "name": "Bernardino rodilla alvarez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_v2x3nobhh",
+      "name": "Gloria Noemi Bergara Vallejos",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_f5fdkzpt6",
+      "name": "Pedro Ibañez Ereño",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_n6dz29zez",
+      "name": "María Jesús Hidalgo Pastor",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_1s53b66be",
+      "name": "jose francisco samper lopez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_3faa5bdro",
+      "name": "MARIA JOSE CONTRERAS FERNANDEZ",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_78m9zgbof",
+      "name": "FRANCISCO JAVIER TORRES PEREZ",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_7xpv9aehs",
+      "name": "MARIA AUXILIADORA BERENGUER TARRUELLA",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_i3ngnahk1",
+      "name": "Héctor Mansanet Ivorra",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_2kca4055u",
+      "name": "OSCAR CASTELLANOS MEDINA",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_36yzregxm",
+      "name": "Alfonso Mora del Castillo",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_r550o03lf",
+      "name": "María Isabel Acha García",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_l7xzbv3yl",
+      "name": "Tomas Acha García",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_dztmw6579",
+      "name": "Jose Antonio Tapia Jiménez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_k7huaotgu",
+      "name": "Ricardo Esquivias López-Cuervo",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_sw4972em9",
+      "name": "Elvira Jiménez Zaccagnini",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_wl0p5xwdx",
+      "name": "Francisco Valle Torres",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_3g91v01ga",
+      "name": "María Isabel Cardo Gil",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_4xid1kecu",
+      "name": "ANA ISABEL RODRÍGUEZ CASTRO",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_ehw4qjqox",
+      "name": "ANTONIO MIGUEL GARCÍA VERDEJO",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_bopa650xl",
+      "name": "URSULA MOSCOSO Hummel",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_kolzckbkq",
+      "name": "Antonio Martin Pérez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_4yzt7w9cw",
+      "name": "Belen Finat de Codes",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_ky94540hz",
+      "name": "JOSE MANUEL LOPEZ URBINA",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_j2ev6qaek",
+      "name": "Berta Finat Gómez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_hdf7oh5ea",
+      "name": "Antonio Balsategui Perez",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_uabszw8i6",
+      "name": "María José De Pablo Olivares",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_b5m5icd26",
+      "name": "Francisco Javier Sánchez Martínez",
+      "role": "jugador",
+      "golfServices": "",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_d1e9g34ef",
+      "name": "carlos herrero rodriguez",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_gwzpv5dxa",
+      "name": "natalia blanco minuetz",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_toh10ecfo",
+      "name": "JESÚS ALONSO JIMÉNEZ",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_n4wxwomwf",
+      "name": "MONTSERRAT MARTIN SANZ",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_yyox6es8d",
+      "name": "Julia Elortegui Escartín",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_9qaq9d7hw",
+      "name": "Javier Mártinez Pérez grueso",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_icp37iial",
+      "name": "Monica Ujueta",
+      "role": "jugador",
+      "golfServices": "Buggy",
+      "teamId": null,
+      "isRegistered": true
+    },
+    {
+      "id": "player_4c3mch1pg",
+      "name": "Luis Miguel Zafra Casero",
+      "role": "jugador",
+      "golfServices": "",
       "teamId": null,
       "isRegistered": true
     }
   ],
-  "teams": [],
+  "teams": [
+    {
+      "id": "team_e2hmjle7y",
+      "creatorName": "Jorge Cerezo Martín",
+      "memberIds": [
+        "player_jqtr8tanm",
+        "player_bojgra6pe"
+      ],
+      "createdAt": "2026-06-24T08:33:07.470Z"
+    }
+  ],
   "undoRequests": []
 }
