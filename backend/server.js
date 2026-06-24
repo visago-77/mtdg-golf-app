@@ -254,105 +254,131 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
       return res.status(400).json({ error: 'El archivo no contiene datos suficientes.' });
     }
 
-    // Find header row (first row with a "nombre" or "name" like column)
-    let headerRowIndex = 0;
-    for (let i = 0; i < Math.min(10, sheetData.length); i++) {
+    // ── Find the header row ──────────────────────────────────────────────────
+    // Look for a row that contains recognisable column headings
+    let headerRowIndex = -1;
+    for (let i = 0; i < Math.min(15, sheetData.length); i++) {
       const rowStr = sheetData[i].join(' ').toLowerCase();
       if (
         rowStr.includes('nombre') ||
-        rowStr.includes('pasajero') ||
-        rowStr.includes('apellido') ||
-        rowStr.includes('asistente')
+        rowStr.includes('tipo de reserva') ||
+        rowStr.includes('inscripci')
       ) {
         headerRowIndex = i;
         break;
       }
     }
 
+    if (headerRowIndex === -1) {
+      fs.unlinkSync(filePath);
+      return res.status(400).json({
+        error:
+          'No se encontró la fila de cabeceras. Asegúrate de que el Excel tiene columnas como "Nombre 1", "Apellidos 1", "Tipo de Inscripción 1", etc.'
+      });
+    }
+
+    // ── Map columns by header name ───────────────────────────────────────────
     const headers = sheetData[headerRowIndex].map((h) =>
-      String(h).toLowerCase().trim()
+      String(h).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
     );
 
-    // Detect column indices — try to find passenger 1 and passenger 2 columns
-    const findCol = (...keywords) =>
+    const col = (keywords) =>
       headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
 
+    // Booking type: "Tipo de Reserva"
+    const colReserva   = col(['tipo de reserva', 'reserva', 'tipo reserva']);
+
     // Passenger 1
-    const p1NameIdx = findCol('pasajero 1', 'nombre pasajero 1', 'nombre 1', 'p1 nombre');
-    const p1RoleIdx = findCol('rol pasajero 1', 'inscripcion pasajero 1', 'tipo pasajero 1', 'modalidad pasajero 1');
-    const p1ServicesIdx = findCol('servicios pasajero 1', 'golf pasajero 1', 'servicio pasajero 1');
+    const colNombre1   = col(['nombre 1', 'nombre1']);
+    const colApellido1 = col(['apellidos 1', 'apellido 1', 'apellidos1', 'apellido1']);
+    const colTipo1     = col(['tipo de inscripcion 1', 'inscripcion 1', 'tipo inscripcion 1', 'tipo 1']);
+    const colGolf1     = col(['servicios extra de golf 1', 'servicios golf 1', 'servicios 1', 'golf 1']);
 
     // Passenger 2
-    const p2NameIdx = findCol('pasajero 2', 'nombre pasajero 2', 'nombre 2', 'p2 nombre');
-    const p2RoleIdx = findCol('rol pasajero 2', 'inscripcion pasajero 2', 'tipo pasajero 2', 'modalidad pasajero 2');
-    const p2ServicesIdx = findCol('servicios pasajero 2', 'golf pasajero 2', 'servicio pasajero 2');
+    const colNombre2   = col(['nombre 2', 'nombre2']);
+    const colApellido2 = col(['apellidos 2', 'apellido 2', 'apellidos2', 'apellido2']);
+    const colTipo2     = col(['tipo de inscripcion 2', 'inscripcion 2', 'tipo inscripcion 2', 'tipo 2']);
+    const colGolf2     = col(['servicios extra de golf 2', 'servicios golf 2', 'servicios 2', 'golf 2']);
 
-    // Fallback: single-column name/role/services layout
-    const singleNameIdx = p1NameIdx === -1 ? findCol('nombre', 'nombre completo', 'asistente', 'apellido') : -1;
-    const singleRoleIdx = p1RoleIdx === -1 ? findCol('rol', 'tipo', 'modalidad', 'inscripcion') : -1;
-    const singleServicesIdx = p1ServicesIdx === -1 ? findCol('servicio', 'golf') : -1;
+    if (colNombre1 === -1 || colApellido1 === -1) {
+      fs.unlinkSync(filePath);
+      return res.status(400).json({
+        error:
+          'No se encontraron las columnas "Nombre 1" y "Apellidos 1". Verifica que el formato del Excel es correcto.'
+      });
+    }
 
-    const parsedAttendees = [];
+    // ── Helper: build full name from first + last name cells ─────────────────
+    const fullName = (nombre, apellidos) => {
+      const n = String(nombre || '').trim();
+      const a = String(apellidos || '').trim();
+      if (!n && !a) return '';
+      if (!n) return a;
+      if (!a) return n;
+      return `${n} ${a}`;
+    };
+
+    // ── Parse rows ───────────────────────────────────────────────────────────
+    const parsedPlayers = []; // only jugadores are stored
 
     for (let r = headerRowIndex + 1; r < sheetData.length; r++) {
       const row = sheetData[r];
 
-      if (p1NameIdx !== -1) {
-        // Two-passenger format
-        const p1Name = String(row[p1NameIdx] || '').trim();
-        if (p1Name) {
-          parsedAttendees.push({
-            name: p1Name,
-            role: parseRole(p1RoleIdx !== -1 ? row[p1RoleIdx] : 'jugador'),
-            golfServices: parseGolfServices(p1ServicesIdx !== -1 ? row[p1ServicesIdx] : '')
+      // Skip completely empty rows
+      if (row.every((cell) => String(cell).trim() === '')) continue;
+
+      const reservaType = colReserva !== -1
+        ? String(row[colReserva] || '').toLowerCase().trim()
+        : '';
+
+      // ── Passenger 1 ──────────────────────────────────────────────────────
+      const name1 = fullName(row[colNombre1], colApellido1 !== -1 ? row[colApellido1] : '');
+      if (name1) {
+        const role1 = parseRole(colTipo1 !== -1 ? row[colTipo1] : 'jugador');
+        if (role1 === 'jugador') {
+          parsedPlayers.push({
+            name: name1,
+            golfServices: parseGolfServices(colGolf1 !== -1 ? row[colGolf1] : '')
           });
         }
+      }
 
-        if (p2NameIdx !== -1) {
-          const p2Name = String(row[p2NameIdx] || '').trim();
-          if (p2Name) {
-            const p2Role =
-              p2RoleIdx !== -1
-                ? row[p2RoleIdx]
-                : p1RoleIdx !== -1
-                ? row[p1RoleIdx]
-                : 'acompañante';
-            parsedAttendees.push({
-              name: p2Name,
-              role: parseRole(p2Role),
-              golfServices: parseGolfServices(p2ServicesIdx !== -1 ? row[p2ServicesIdx] : '')
+      // ── Passenger 2 (only for "Doble" bookings or when name 2 is present) ─
+      const isDouble =
+        reservaType.includes('doble') ||
+        reservaType.includes('double') ||
+        (colNombre2 !== -1 && String(row[colNombre2] || '').trim() !== '');
+
+      if (isDouble && colNombre2 !== -1) {
+        const name2 = fullName(row[colNombre2], colApellido2 !== -1 ? row[colApellido2] : '');
+        if (name2) {
+          const role2 = parseRole(colTipo2 !== -1 ? row[colTipo2] : 'acompañante');
+          if (role2 === 'jugador') {
+            parsedPlayers.push({
+              name: name2,
+              golfServices: parseGolfServices(colGolf2 !== -1 ? row[colGolf2] : '')
             });
           }
         }
-      } else if (singleNameIdx !== -1) {
-        // Single-passenger format
-        const name = String(row[singleNameIdx] || '').trim();
-        if (name) {
-          parsedAttendees.push({
-            name,
-            role: parseRole(singleRoleIdx !== -1 ? row[singleRoleIdx] : ''),
-            golfServices: parseGolfServices(singleServicesIdx !== -1 ? row[singleServicesIdx] : '')
-          });
-        }
       }
     }
 
-    // Deduplicate parsed list by normalized name
-    const uniqueParsed = [];
+    // ── Deduplicate by normalised name ───────────────────────────────────────
+    const uniquePlayers = [];
     const seenNames = new Set();
-    for (const att of parsedAttendees) {
-      const norm = normalizeString(att.name);
+    for (const p of parsedPlayers) {
+      const norm = normalizeString(p.name);
       if (norm && !seenNames.has(norm)) {
         seenNames.add(norm);
-        uniqueParsed.push(att);
+        uniquePlayers.push(p);
       }
     }
 
-    if (uniqueParsed.length === 0) {
+    if (uniquePlayers.length === 0) {
       fs.unlinkSync(filePath);
       return res.status(400).json({
         error:
-          'No se encontraron asistentes en el archivo. Verifica que el formato del Excel sea correcto y que contenga columnas de nombre.'
+          'No se encontraron jugadores en el archivo. Verifica que las columnas "Tipo de Inscripción" contienen la palabra "Jugador".'
       });
     }
 
@@ -368,24 +394,24 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
     // Reset tempTouched flag
     existingPlayers.forEach((p) => (p.tempTouched = false));
 
-    for (const att of uniqueParsed) {
-      const normName = normalizeString(att.name);
+    for (const player of uniquePlayers) {
+      const normName = normalizeString(player.name);
       const existing = existingPlayers.find(
         (p) => normalizeString(p.name) === normName
       );
 
       if (existing) {
-        existing.name = att.name;
-        existing.role = att.role;
-        existing.golfServices = att.golfServices;
+        existing.name = player.name;
+        existing.role = 'jugador';
+        existing.golfServices = player.golfServices;
         existing.isRegistered = true;
         existing.tempTouched = true;
       } else {
         existingPlayers.push({
           id: generateId('player'),
-          name: att.name,
-          role: att.role,
-          golfServices: att.golfServices,
+          name: player.name,
+          role: 'jugador',
+          golfServices: player.golfServices,
           teamId: null,
           isRegistered: true,
           tempTouched: true
@@ -410,7 +436,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
     fs.unlinkSync(filePath);
 
     res.json({
-      message: `Importación completada. ${uniqueParsed.length} asistente(s) procesado(s).`
+      message: `Importación completada. ${uniquePlayers.length} jugador(es) procesado(s).`
     });
   } catch (err) {
     console.error('Error processing upload:', err);
