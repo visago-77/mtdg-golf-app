@@ -7,7 +7,7 @@ const fs = require('fs');
 const db = require('./database');
 
 const app = express();
-const PORT = 3001;
+const PORT = 5000;
 
 app.use(cors());
 app.use(express.json());
@@ -502,11 +502,12 @@ app.get('/api/export', (req, res) => {
   res.send(buffer);
 });
 
-// ── Redirect root to the frontend (port 5000 = external port 80) ────────────
+// ── Serve built frontend static files ───────────────────────────────────────
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ── SPA fallback: serve index.html for any non-API route ───────────────────
 app.get('*', (req, res) => {
-  const proto = req.headers['x-forwarded-proto'] || 'https';
-  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').replace(/:\d+$/, '');
-  res.redirect(`${proto}://${host}${req.path === '/' ? '/' : req.path}`);
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // ── Start server ────────────────────────────────────────────────────────────
