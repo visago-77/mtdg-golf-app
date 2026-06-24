@@ -502,6 +502,13 @@ app.get('/api/export', (req, res) => {
   res.send(buffer);
 });
 
+// ── Redirect root to the frontend (port 5000 = external port 80) ────────────
+app.get('*', (req, res) => {
+  const proto = req.headers['x-forwarded-proto'] || 'https';
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').replace(/:\d+$/, '');
+  res.redirect(`${proto}://${host}${req.path === '/' ? '/' : req.path}`);
+});
+
 // ── Start server ────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`);
