@@ -255,14 +255,13 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
     }
 
     // ── Find the header row ──────────────────────────────────────────────────
-    // Look for a row that contains recognisable column headings
     let headerRowIndex = -1;
     for (let i = 0; i < Math.min(15, sheetData.length); i++) {
       const rowStr = sheetData[i].join(' ').toLowerCase();
       if (
         rowStr.includes('nombre') ||
-        rowStr.includes('tipo de reserva') ||
-        rowStr.includes('inscripci')
+        rowStr.includes('tipo reserva') ||
+        rowStr.includes('inscripcion')
       ) {
         headerRowIndex = i;
         break;
@@ -273,50 +272,38 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
       fs.unlinkSync(filePath);
       return res.status(400).json({
         error:
-          'No se encontró la fila de cabeceras. Asegúrate de que el Excel tiene columnas como "Nombre 1", "Apellidos 1", "Tipo de Inscripción 1", etc.'
+          'No se encontró la fila de cabeceras. El Excel debe tener columnas como "Nombre y apellidos", "Tipo Reserva", "Tipo de inscripción", etc.'
       });
     }
 
     // ── Map columns by header name ───────────────────────────────────────────
-    const headers = sheetData[headerRowIndex].map((h) =>
+    const rawHeaders = sheetData[headerRowIndex];
+    const headers = rawHeaders.map((h) =>
       String(h).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
     );
 
-    const col = (keywords) =>
-      headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+    // Find ALL occurrences of each column name
+    const findAll = (keyword) => {
+      const indices = [];
+      for (let i = 0; i < headers.length; i++) {
+        if (headers[i].includes(keyword)) indices.push(i);
+      }
+      return indices;
+    };
 
-    // Booking type: "Tipo de Reserva"
-    const colReserva   = col(['tipo de reserva', 'reserva', 'tipo reserva']);
+    const nameCols     = findAll('nombre y apellidos');     // e.g. [1, 12]
+    const roleCols     = findAll('tipo de inscripcion');     // e.g. [8, 19]
+    const golfCols     = findAll('servicios extra golf');    // e.g. [10, 21]
+    const reservaCol   = headers.findIndex((h) => h.includes('tipo reserva'));
 
-    // Passenger 1
-    const colNombre1   = col(['nombre 1', 'nombre1']);
-    const colApellido1 = col(['apellidos 1', 'apellido 1', 'apellidos1', 'apellido1']);
-    const colTipo1     = col(['tipo de inscripcion 1', 'inscripcion 1', 'tipo inscripcion 1', 'tipo 1']);
-    const colGolf1     = col(['servicios extra de golf 1', 'servicios golf 1', 'servicios 1', 'golf 1']);
-
-    // Passenger 2
-    const colNombre2   = col(['nombre 2', 'nombre2']);
-    const colApellido2 = col(['apellidos 2', 'apellido 2', 'apellidos2', 'apellido2']);
-    const colTipo2     = col(['tipo de inscripcion 2', 'inscripcion 2', 'tipo inscripcion 2', 'tipo 2']);
-    const colGolf2     = col(['servicios extra de golf 2', 'servicios golf 2', 'servicios 2', 'golf 2']);
-
-    if (colNombre1 === -1 || colApellido1 === -1) {
+    // Need at least one "nombre y apellidos" column
+    if (nameCols.length === 0) {
       fs.unlinkSync(filePath);
       return res.status(400).json({
         error:
-          'No se encontraron las columnas "Nombre 1" y "Apellidos 1". Verifica que el formato del Excel es correcto.'
+          'No se encontró la columna "Nombre y apellidos". Verifica el formato del Excel.'
       });
     }
-
-    // ── Helper: build full name from first + last name cells ─────────────────
-    const fullName = (nombre, apellidos) => {
-      const n = String(nombre || '').trim();
-      const a = String(apellidos || '').trim();
-      if (!n && !a) return '';
-      if (!n) return a;
-      if (!a) return n;
-      return `${n} ${a}`;
-    };
 
     // ── Parse rows ───────────────────────────────────────────────────────────
     const parsedPlayers = []; // only jugadores are stored
@@ -324,42 +311,30 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
     for (let r = headerRowIndex + 1; r < sheetData.length; r++) {
       const row = sheetData[r];
 
-      // Skip completely empty rows
-      if (row.every((cell) => String(cell).trim() === '')) continue;
+      // Skip empty rows
+      if (!row || row.length === 0) continue;
+      const hasContent = row.some((c) => String(c).trim() !== '');
+      if (!hasContent) continue;
 
-      const reservaType = colReserva !== -1
-        ? String(row[colReserva] || '').toLowerCase().trim()
-        : '';
+      // Process each passenger block on this row
+      const numPassengers = Math.min(2, nameCols.length);
+      for (let p = 0; p < numPassengers; p++) {
+        const nameIdx = nameCols[p];
+        const roleIdx = roleCols.length > p ? roleCols[p] : -1;
+        const golfIdx = golfCols.length > p ? golfCols[p] : -1;
 
-      // ── Passenger 1 ──────────────────────────────────────────────────────
-      const name1 = fullName(row[colNombre1], colApellido1 !== -1 ? row[colApellido1] : '');
-      if (name1) {
-        const role1 = parseRole(colTipo1 !== -1 ? row[colTipo1] : 'jugador');
-        if (role1 === 'jugador') {
-          parsedPlayers.push({
-            name: name1,
-            golfServices: parseGolfServices(colGolf1 !== -1 ? row[colGolf1] : '')
-          });
-        }
-      }
+        const name = String(row[nameIdx] || '').trim();
+        if (!name) continue;
 
-      // ── Passenger 2 (only for "Doble" bookings or when name 2 is present) ─
-      const isDouble =
-        reservaType.includes('doble') ||
-        reservaType.includes('double') ||
-        (colNombre2 !== -1 && String(row[colNombre2] || '').trim() !== '');
+        const role = parseRole(roleIdx !== -1 ? row[roleIdx] : 'jugador');
+        if (role !== 'jugador') continue;
 
-      if (isDouble && colNombre2 !== -1) {
-        const name2 = fullName(row[colNombre2], colApellido2 !== -1 ? row[colApellido2] : '');
-        if (name2) {
-          const role2 = parseRole(colTipo2 !== -1 ? row[colTipo2] : 'acompañante');
-          if (role2 === 'jugador') {
-            parsedPlayers.push({
-              name: name2,
-              golfServices: parseGolfServices(colGolf2 !== -1 ? row[colGolf2] : '')
-            });
-          }
-        }
+        const golfServices = parseGolfServices(golfIdx !== -1 ? row[golfIdx] : '');
+
+        parsedPlayers.push({
+          name,
+          golfServices
+        });
       }
     }
 
