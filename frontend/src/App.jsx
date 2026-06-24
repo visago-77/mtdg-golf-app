@@ -49,6 +49,14 @@ function App() {
   const [flushDb, setFlushDb] = useState(false);
   const fileInputRef = useRef(null);
 
+  // Admin auth & manual player form
+  const [adminPassword, setAdminPassword] = useState('');
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [adminPasswordError, setAdminPasswordError] = useState('');
+  const [manualPlayerName, setManualPlayerName] = useState('');
+  const [manualPlayerGolfServices, setManualPlayerGolfServices] = useState('Ninguno');
+  const [isAddingManualPlayer, setIsAddingManualPlayer] = useState(false);
+
   // Fetch all initial data
   const fetchData = async () => {
     try {
@@ -349,6 +357,55 @@ function App() {
     window.open('/api/export', '_blank');
   };
 
+  // Admin password verification
+  const handleAdminVerify = async (e) => {
+    e.preventDefault();
+    setAdminPasswordError('');
+    try {
+      const res = await fetch('/api/admin/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: adminPassword })
+      });
+      const data = await res.json();
+      if (res.ok && data.valid) {
+        setIsAdminAuthenticated(true);
+        setAdminPasswordError('');
+      } else {
+        setAdminPasswordError(data.error || 'Contraseña incorrecta.');
+      }
+    } catch (err) {
+      setAdminPasswordError('Error de red al verificar contraseña.');
+    }
+  };
+
+  // Manual player add
+  const handleManualPlayerSubmit = async (e) => {
+    e.preventDefault();
+    if (!manualPlayerName.trim()) return;
+    setIsAddingManualPlayer(true);
+    try {
+      const res = await fetch('/api/players/manual', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: manualPlayerName.trim(), golfServices: manualPlayerGolfServices })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showNotification('success', 'Jugador añadido correctamente.');
+        setManualPlayerName('');
+        setManualPlayerGolfServices('Ninguno');
+        fetchData();
+      } else {
+        showNotification('error', data.error || 'Error al añadir jugador.');
+      }
+    } catch (err) {
+      showNotification('error', 'Error de red al añadir jugador.');
+    } finally {
+      setIsAddingManualPlayer(false);
+    }
+  };
+
   // Stats computation
   const totalAttendees = allAttendees.length;
   const totalPlayers = allAttendees.filter(a => a.role === 'jugador').length;
@@ -402,9 +459,13 @@ function App() {
           >
             <Users size={16} /> Portal del Asistente
           </button>
-          <button 
+          <button
             className={`nav-tab-btn ${activeTab === 'admin' ? 'active' : ''}`}
-            onClick={() => setActiveTab('admin')}
+            onClick={() => {
+              setActiveTab('admin');
+              setAdminPassword('');
+              setAdminPasswordError('');
+            }}
           >
             <UserCheck size={16} /> Panel de Admin
           </button>
@@ -917,6 +978,41 @@ function App() {
                 </div>
               </>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Admin password modal */}
+      {!isAdminAuthenticated && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h3 className="modal-title">Acceso Admin</h3>
+            </div>
+            <form onSubmit={handleAdminVerify}>
+              <div className="form-group">
+                <label className="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  className="form-input"
+                  placeholder="Ingresa la contraseña..."
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  required
+                  autoFocus
+                />
+                {adminPasswordError && (
+                  <p style={{ color: 'var(--danger)', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+                    {adminPasswordError}
+                  </p>
+                )}
+              </div>
+              <div className="modal-footer">
+                <button type="submit" className="btn btn-primary">
+                  Entrar
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

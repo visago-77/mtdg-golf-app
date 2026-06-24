@@ -44,10 +44,19 @@ const parseRole = (roleStr) => {
 };
 
 const parseGolfServices = (serviceStr) => {
-  if (!serviceStr) return '';
+  if (!serviceStr) return 'Ninguno';
   const s = String(serviceStr).toLowerCase();
-  if (s.includes('buggy')) return 'Buggy';
-  return '';
+  if (s.includes('buggy')) {
+    if (s.includes('espera') || s.includes('lista') || s.includes('wait')) {
+      return 'Buggy lista de espera';
+    }
+    return 'Buggy';
+  }
+  if (s.includes('carro') || s.includes('coche') || s.includes('electric')) {
+    if (s.includes('manual')) return 'Carro manual';
+    return 'Carro eléctrico';
+  }
+  return 'Ninguno';
 };
 
 const generateId = (prefix) =>
@@ -475,6 +484,47 @@ app.get('/api/export', (req, res) => {
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   );
   res.send(buffer);
+});
+
+// ── Admin password verification ─────────────────────────────────────────────
+app.post('/api/admin/verify', (req, res) => {
+  const { password } = req.body;
+  const expectedHash = 'eaa9b0f243ad66ad64403bb2ad3fc4c739c68e106ce4f8195dd204a6de5d9799'; // sha256('m3t4l1c4')
+  const hash = require('crypto').createHash('sha256').update(password).digest('hex');
+  if (hash === expectedHash) {
+    res.json({ valid: true });
+  } else {
+    res.status(401).json({ valid: false, error: 'Contraseña incorrecta.' });
+  }
+});
+
+// ── POST /api/players/manual ──────────────────────────────────────────────
+app.post('/api/players/manual', (req, res) => {
+  const { name, golfServices } = req.body;
+  if (!name || !name.trim()) {
+    return res.status(400).json({ error: 'El nombre es obligatorio.' });
+  }
+
+  const players = db.getPlayers();
+  const normalizedName = normalizeString(name);
+  const existing = players.find((p) => normalizeString(p.name) === normalizedName);
+  if (existing) {
+    return res.status(400).json({ error: 'Ya existe un jugador con ese nombre.' });
+  }
+
+  const newPlayer = {
+    id: generateId('player'),
+    name: name.trim(),
+    role: 'jugador',
+    golfServices: golfServices || 'Ninguno',
+    teamId: null,
+    isRegistered: true
+  };
+
+  players.push(newPlayer);
+  db.savePlayers(players);
+
+  res.status(201).json({ message: 'Jugador añadido correctamente.', player: newPlayer });
 });
 
 // ── Serve built frontend static files ───────────────────────────────────────
