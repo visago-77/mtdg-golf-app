@@ -42,6 +42,7 @@ function App() {
   // Admin Search & Filter
   const [adminSearch, setAdminSearch] = useState('');
   const [adminFilter, setAdminFilter] = useState('todos'); // 'todos', 'jugadores', 'acompanantes', 'bajas'
+  const [teamFilter, setTeamFilter] = useState(null); // teamId or null
 
   // File Upload State
   const [dragActive, setDragActive] = useState(false);
@@ -362,11 +363,23 @@ function App() {
     
     if (!searchMatch) return false;
 
+    if (teamFilter) return att.teamId === teamFilter;
+
     if (adminFilter === 'jugadores') return att.role === 'jugador';
     if (adminFilter === 'acompanantes') return att.role === 'acompañante';
     if (adminFilter === 'bajas') return att.isRegistered === false;
     return true;
   });
+
+  const activeTeamFilter = teamFilter ? teams.find(t => t.id === teamFilter) : null;
+  const activeTeamIndex = activeTeamFilter ? teams.findIndex(t => t.id === teamFilter) : -1;
+
+  const handleTeamBadgeClick = (teamId) => {
+    setTeamFilter(prev => prev === teamId ? null : teamId);
+    setAdminFilter('todos');
+  };
+
+  const clearTeamFilter = () => setTeamFilter(null);
 
   return (
     <div className="app-container">
@@ -810,30 +823,44 @@ function App() {
                   </div>
 
                   <div className="filter-pills">
-                    <button 
-                      className={`filter-pill ${adminFilter === 'todos' ? 'active' : ''}`}
-                      onClick={() => setAdminFilter('todos')}
-                    >
-                      Todos ({totalAttendees})
-                    </button>
-                    <button 
-                      className={`filter-pill ${adminFilter === 'jugadores' ? 'active' : ''}`}
-                      onClick={() => setAdminFilter('jugadores')}
-                    >
-                      Jugadores ({totalPlayers})
-                    </button>
-                    <button 
-                      className={`filter-pill ${adminFilter === 'acompanantes' ? 'active' : ''}`}
-                      onClick={() => setAdminFilter('acompanantes')}
-                    >
-                      Acompañantes ({totalCompanions})
-                    </button>
-                    <button 
-                      className={`filter-pill ${adminFilter === 'bajas' ? 'active' : ''}`}
-                      onClick={() => setAdminFilter('bajas')}
-                    >
-                      De Baja ({deRegisteredCount})
-                    </button>
+                    {activeTeamFilter ? (
+                      <button
+                        className="filter-pill active"
+                        onClick={clearTeamFilter}
+                        style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(96, 165, 250, 0.2)', borderColor: 'rgba(96, 165, 250, 0.5)', color: '#60a5fa' }}
+                      >
+                        <Filter size={12} />
+                        Equipo {activeTeamIndex + 1} ({filteredAttendees.length})
+                        <X size={12} />
+                      </button>
+                    ) : (
+                      <>
+                        <button 
+                          className={`filter-pill ${adminFilter === 'todos' ? 'active' : ''}`}
+                          onClick={() => setAdminFilter('todos')}
+                        >
+                          Todos ({totalAttendees})
+                        </button>
+                        <button 
+                          className={`filter-pill ${adminFilter === 'jugadores' ? 'active' : ''}`}
+                          onClick={() => setAdminFilter('jugadores')}
+                        >
+                          Jugadores ({totalPlayers})
+                        </button>
+                        <button 
+                          className={`filter-pill ${adminFilter === 'acompanantes' ? 'active' : ''}`}
+                          onClick={() => setAdminFilter('acompanantes')}
+                        >
+                          Acompañantes ({totalCompanions})
+                        </button>
+                        <button 
+                          className={`filter-pill ${adminFilter === 'bajas' ? 'active' : ''}`}
+                          onClick={() => setAdminFilter('bajas')}
+                        >
+                          De Baja ({deRegisteredCount})
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -873,7 +900,14 @@ function App() {
                               </td>
                               <td>
                                 {assignedTeamIndex !== -1 ? (
-                                  <span className="team-badge">Equipo {assignedTeamIndex + 1}</span>
+                                  <span
+                                    className="team-badge"
+                                    onClick={() => handleTeamBadgeClick(att.teamId)}
+                                    title="Clic para filtrar por este equipo"
+                                    style={{ cursor: 'pointer', outline: teamFilter === att.teamId ? '2px solid #60a5fa' : 'none', outlineOffset: '2px' }}
+                                  >
+                                    Equipo {assignedTeamIndex + 1}
+                                  </span>
                                 ) : (
                                   <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Sin equipo</span>
                                 )}
