@@ -1,5 +1,6 @@
-{pkgs}: {
+{ pkgs }: {
   deps = [
-    pkgs.unzip
+    pkgs.nodejs_20
+    pkgs.nodePackages.npm
   ];
 }

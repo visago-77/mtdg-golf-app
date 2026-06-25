@@ -1,16 +1,19 @@
 {
-  "name": "golf-teams-backend",
+  "name": "golf-teams-app",
   "version": "1.0.0",
-  "description": "Backend API para gestión de equipos de golf",
-  "main": "server.js",
-  "type": "commonjs",
+  "description": "Aplicación para gestionar equipos de golf para eventos",
+  "main": "index.js",
   "scripts": {
-    "start": "node server.js"
+    "install-all": "npm install && npm run install-backend && npm run install-frontend",
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && node server.js",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && node server.js",
+    "dev:frontend": "cd frontend && npm run dev"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.19.2",
-    "multer": "^1.4.5-lts.1",
-    "xlsx": "^0.18.5"
+    "concurrently": "^8.2.2"
   }
 }
