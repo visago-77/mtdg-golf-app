@@ -6,7 +6,7 @@
       "role": "jugador",
       "golfServices": "Buggy",
       "licenseNumber": "",
-      "teamId": "team_oc3ffxd6l",
+      "teamId": null,
       "isRegistered": true
     },
     {
@@ -15,7 +15,7 @@
       "role": "jugador",
       "golfServices": "Buggy",
       "licenseNumber": "",
-      "teamId": "team_oc3ffxd6l",
+      "teamId": null,
       "isRegistered": true
     },
     {
@@ -658,16 +658,6 @@
       "isRegistered": true
     }
   ],
-  "teams": [
-    {
-      "id": "team_oc3ffxd6l",
-      "creatorName": "Jorge Cerezo Martín",
-      "memberIds": [
-        "player_04tfgdrqb",
-        "player_wwps7ftwa"
-      ],
-      "createdAt": "2026-06-25T07:53:03.156Z"
-    }
-  ],
+  "teams": [],
   "undoRequests": []
 }
