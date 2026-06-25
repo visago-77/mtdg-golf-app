@@ -1,23 +1,23 @@
 {
   "players": [
     {
-      "id": "player_jqtr8tanm",
+      "id": "player_32owdaj81",
       "name": "Jorge Cerezo Martín",
       "role": "jugador",
       "golfServices": "Buggy",
-      "teamId": "team_e2hmjle7y",
+      "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_bojgra6pe",
+      "id": "player_fcbd9ebh8",
       "name": "Patricia Gutiérrez Carande",
       "role": "jugador",
       "golfServices": "Buggy",
-      "teamId": "team_e2hmjle7y",
+      "teamId": null,
       "isRegistered": true
     },
     {
-      "id": "player_1xxr6zz2n",
+      "id": "player_7mq5mxi0e",
       "name": "Victor Villas Torrubia",
       "role": "jugador",
       "golfServices": "",
@@ -25,7 +25,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_8vus7u9rp",
+      "id": "player_mofy7okex",
       "name": "Rosa Caja Santiago",
       "role": "jugador",
       "golfServices": "",
@@ -33,7 +33,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_luasw122g",
+      "id": "player_z1w4128o0",
       "name": "Jose Dominguez Abasolo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -41,7 +41,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_fzycut5fv",
+      "id": "player_0tv84q841",
       "name": "Maria Concepcion Casado De Dios",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -49,7 +49,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_jro3chiyw",
+      "id": "player_vtl65uzj7",
       "name": "Leticia Nicolás Nicolás",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -57,7 +57,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_qwtd73ecy",
+      "id": "player_fpgk1zhl2",
       "name": "ANTONIO PEREZ RAMIREZ",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -65,7 +65,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_fxl8310kf",
+      "id": "player_uqbo0how9",
       "name": "Juan Rico Ordás",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -73,7 +73,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_eu3m1gk1b",
+      "id": "player_u8i6z4ujz",
       "name": "Óscar Díaz García",
       "role": "jugador",
       "golfServices": "",
@@ -81,7 +81,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_wdzhjx87z",
+      "id": "player_od80sc4wm",
       "name": "Jesús García Callejo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -89,7 +89,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_fktbj8el6",
+      "id": "player_q83wzb3q2",
       "name": "Gonzalo García Callejo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -97,7 +97,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_duqmszb5a",
+      "id": "player_4erka1cjd",
       "name": "Ismael Gómez del Barrio",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -105,7 +105,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_xi80y37qu",
+      "id": "player_rvrewk17g",
       "name": "Rosa Molino de Lago",
       "role": "jugador",
       "golfServices": "",
@@ -113,7 +113,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_fmgbxkhy3",
+      "id": "player_50xp9wv7a",
       "name": "Jose Anteonio Perez Ledesma",
       "role": "jugador",
       "golfServices": "",
@@ -121,7 +121,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_m5fpuwcgv",
+      "id": "player_0qrfal28r",
       "name": "Felipe Contreras Fernandez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -129,7 +129,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_uoz17ai28",
+      "id": "player_774le3352",
       "name": "Pilar Herranz Palomo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -137,7 +137,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_mmq9ozmgb",
+      "id": "player_voes4zo1k",
       "name": "Alvaro Montiel",
       "role": "jugador",
       "golfServices": "",
@@ -145,7 +145,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_n9lipr2g4",
+      "id": "player_64xvcmhph",
       "name": "Fernando Montiel Garcia",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -153,7 +153,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_zy11bavdo",
+      "id": "player_jrwo9qrm2",
       "name": "JOSE PEDRO NIETO VICENTE",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -161,7 +161,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_ohwv3wi1v",
+      "id": "player_cdppig153",
       "name": "Enrique Borras Montaner",
       "role": "jugador",
       "golfServices": "",
@@ -169,7 +169,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_42tmvip5o",
+      "id": "player_yfhk0pb2b",
       "name": "Maria Jose Garcia Del Villar",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -177,7 +177,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_lr0f6l4zb",
+      "id": "player_dkflpt39z",
       "name": "Alberto Perez Jaime",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -185,7 +185,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_hkpdn0clw",
+      "id": "player_vpn7nzd8l",
       "name": "EDUARDO RAMÍREZ ROSA",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -193,7 +193,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_5ih1v5x4m",
+      "id": "player_e1xyj0o10",
       "name": "Jose Maria Gonzalez Garcia",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -201,7 +201,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_h54hhtuhz",
+      "id": "player_4sdtpcevf",
       "name": "Alfredo Vallina Aller",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -209,7 +209,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_gohqzm1j1",
+      "id": "player_63zzv2vb4",
       "name": "Mercedes García Vega",
       "role": "jugador",
       "golfServices": "",
@@ -217,7 +217,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_2qihme609",
+      "id": "player_yz92vg6td",
       "name": "Bernardino González Alvarez",
       "role": "jugador",
       "golfServices": "",
@@ -225,7 +225,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_kvzlsiu2i",
+      "id": "player_su4vangwx",
       "name": "Borja Martin Sánchez Gonzalez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -233,7 +233,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_x5fmk74f7",
+      "id": "player_ya0kju568",
       "name": "Gerardo Sánchez Alvarez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -241,7 +241,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_s16ca9yz5",
+      "id": "player_ns9yd1orn",
       "name": "carlos alferez piquer",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -249,7 +249,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_fjg7ez8gg",
+      "id": "player_vaa680sad",
       "name": "carlos alferez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -257,7 +257,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_arzg3v92n",
+      "id": "player_7cpkl4rkk",
       "name": "Carmen Tapia Puche",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -265,7 +265,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_g4468givx",
+      "id": "player_jndenuoih",
       "name": "Celestino Lopez Gonzalo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -273,7 +273,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_d0sw50bfs",
+      "id": "player_f5s45dkuy",
       "name": "Carmen Franco Gonzalez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -281,7 +281,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_t5kv6clo9",
+      "id": "player_yohz6nlsx",
       "name": "Javier Guerediaga Madariaga",
       "role": "jugador",
       "golfServices": "",
@@ -289,7 +289,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_hwnkw8fpl",
+      "id": "player_eyzkg3hvm",
       "name": "Víctor-Javier Armillas Pérez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -297,7 +297,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_519cgu95x",
+      "id": "player_ty7rpqmym",
       "name": "Bernardino rodilla alvarez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -305,7 +305,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_v2x3nobhh",
+      "id": "player_849db6re0",
       "name": "Gloria Noemi Bergara Vallejos",
       "role": "jugador",
       "golfServices": "",
@@ -313,7 +313,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_f5fdkzpt6",
+      "id": "player_nhft9dos6",
       "name": "Pedro Ibañez Ereño",
       "role": "jugador",
       "golfServices": "",
@@ -321,7 +321,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_n6dz29zez",
+      "id": "player_42m1eq35v",
       "name": "María Jesús Hidalgo Pastor",
       "role": "jugador",
       "golfServices": "",
@@ -329,7 +329,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_1s53b66be",
+      "id": "player_wj87w1jxb",
       "name": "jose francisco samper lopez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -337,7 +337,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_3faa5bdro",
+      "id": "player_u7nnht385",
       "name": "MARIA JOSE CONTRERAS FERNANDEZ",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -345,7 +345,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_78m9zgbof",
+      "id": "player_6skqpe3tr",
       "name": "FRANCISCO JAVIER TORRES PEREZ",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -353,7 +353,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_7xpv9aehs",
+      "id": "player_zw6qg2rpv",
       "name": "MARIA AUXILIADORA BERENGUER TARRUELLA",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -361,7 +361,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_i3ngnahk1",
+      "id": "player_ebaoyh5uw",
       "name": "Héctor Mansanet Ivorra",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -369,7 +369,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_2kca4055u",
+      "id": "player_4k8hm3l0f",
       "name": "OSCAR CASTELLANOS MEDINA",
       "role": "jugador",
       "golfServices": "",
@@ -377,7 +377,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_36yzregxm",
+      "id": "player_j5ubbm6ag",
       "name": "Alfonso Mora del Castillo",
       "role": "jugador",
       "golfServices": "",
@@ -385,7 +385,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_r550o03lf",
+      "id": "player_mpi0rrbxm",
       "name": "María Isabel Acha García",
       "role": "jugador",
       "golfServices": "",
@@ -393,7 +393,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_l7xzbv3yl",
+      "id": "player_fes4zrv1q",
       "name": "Tomas Acha García",
       "role": "jugador",
       "golfServices": "",
@@ -401,7 +401,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_dztmw6579",
+      "id": "player_if9o6inlh",
       "name": "Jose Antonio Tapia Jiménez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -409,7 +409,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_k7huaotgu",
+      "id": "player_zcusl3iy6",
       "name": "Ricardo Esquivias López-Cuervo",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -417,7 +417,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_sw4972em9",
+      "id": "player_homedfmog",
       "name": "Elvira Jiménez Zaccagnini",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -425,7 +425,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_wl0p5xwdx",
+      "id": "player_jxleqjf0r",
       "name": "Francisco Valle Torres",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -433,7 +433,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_3g91v01ga",
+      "id": "player_1zf4sniio",
       "name": "María Isabel Cardo Gil",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -441,7 +441,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_4xid1kecu",
+      "id": "player_imwhvsh4z",
       "name": "ANA ISABEL RODRÍGUEZ CASTRO",
       "role": "jugador",
       "golfServices": "",
@@ -449,7 +449,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_ehw4qjqox",
+      "id": "player_sge5mvbqd",
       "name": "ANTONIO MIGUEL GARCÍA VERDEJO",
       "role": "jugador",
       "golfServices": "",
@@ -457,7 +457,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_bopa650xl",
+      "id": "player_9xv1wk7nh",
       "name": "URSULA MOSCOSO Hummel",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -465,7 +465,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_kolzckbkq",
+      "id": "player_bd8ak073d",
       "name": "Antonio Martin Pérez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -473,7 +473,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_4yzt7w9cw",
+      "id": "player_e3s14g923",
       "name": "Belen Finat de Codes",
       "role": "jugador",
       "golfServices": "",
@@ -481,7 +481,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_ky94540hz",
+      "id": "player_r9fks2fu8",
       "name": "JOSE MANUEL LOPEZ URBINA",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -489,7 +489,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_j2ev6qaek",
+      "id": "player_24geagblk",
       "name": "Berta Finat Gómez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -497,7 +497,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_hdf7oh5ea",
+      "id": "player_ykcbqit9p",
       "name": "Antonio Balsategui Perez",
       "role": "jugador",
       "golfServices": "",
@@ -505,7 +505,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_uabszw8i6",
+      "id": "player_2vk5yoe1h",
       "name": "María José De Pablo Olivares",
       "role": "jugador",
       "golfServices": "",
@@ -513,7 +513,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_b5m5icd26",
+      "id": "player_yx9zen1wh",
       "name": "Francisco Javier Sánchez Martínez",
       "role": "jugador",
       "golfServices": "",
@@ -521,7 +521,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_d1e9g34ef",
+      "id": "player_mpvw9a1j2",
       "name": "carlos herrero rodriguez",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -529,7 +529,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_gwzpv5dxa",
+      "id": "player_4w6kmkxbp",
       "name": "natalia blanco minuetz",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -537,7 +537,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_toh10ecfo",
+      "id": "player_hohts5vg1",
       "name": "JESÚS ALONSO JIMÉNEZ",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -545,7 +545,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_n4wxwomwf",
+      "id": "player_6whgwjun0",
       "name": "MONTSERRAT MARTIN SANZ",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -553,7 +553,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_yyox6es8d",
+      "id": "player_ex8kxd51j",
       "name": "Julia Elortegui Escartín",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -561,7 +561,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_9qaq9d7hw",
+      "id": "player_z5yzfkvco",
       "name": "Javier Mártinez Pérez grueso",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -569,7 +569,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_icp37iial",
+      "id": "player_ydz92g0a1",
       "name": "Monica Ujueta",
       "role": "jugador",
       "golfServices": "Buggy",
@@ -577,7 +577,7 @@
       "isRegistered": true
     },
     {
-      "id": "player_4c3mch1pg",
+      "id": "player_zn9usdk4h",
       "name": "Luis Miguel Zafra Casero",
       "role": "jugador",
       "golfServices": "",
@@ -585,16 +585,6 @@
       "isRegistered": true
     }
   ],
-  "teams": [
-    {
-      "id": "team_e2hmjle7y",
-      "creatorName": "Jorge Cerezo Martín",
-      "memberIds": [
-        "player_jqtr8tanm",
-        "player_bojgra6pe"
-      ],
-      "createdAt": "2026-06-24T08:33:07.470Z"
-    }
-  ],
+  "teams": [],
   "undoRequests": []
 }

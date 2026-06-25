@@ -783,6 +783,49 @@ function App() {
               </div>
             </div>
 
+            {/* Manual Add Player Card */}
+            <div className="panel-card" style={{ padding: '1.5rem' }}>
+              <h2 className="panel-title" style={{ marginBottom: '1rem', fontSize: '1.15rem' }}>
+                <Plus size={18} /> Añadir Jugador Manualmente
+              </h2>
+              <form onSubmit={handleManualPlayerSubmit}>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label className="form-label">Nombre y Apellidos</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="Ej. Juan Pérez..."
+                    value={manualPlayerName}
+                    onChange={(e) => setManualPlayerName(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label className="form-label">Servicios Extra Golf</label>
+                  <select
+                    className="form-input"
+                    value={manualPlayerGolfServices}
+                    onChange={(e) => setManualPlayerGolfServices(e.target.value)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <option value="Ninguno">Ninguno</option>
+                    <option value="Buggy">Buggy</option>
+                    <option value="Buggy lista de espera">Buggy lista de espera</option>
+                    <option value="Carro manual">Carro manual</option>
+                    <option value="Carro eléctrico">Carro eléctrico</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: '100%' }}
+                  disabled={isAddingManualPlayer || !manualPlayerName.trim()}
+                >
+                  {isAddingManualPlayer ? 'Añadiendo...' : <><Plus size={16} /> Añadir Jugador</>}
+                </button>
+              </form>
+            </div>
+
             {/* Export & Admin Stats Card */}
             <div className="panel-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
@@ -982,8 +1025,8 @@ function App() {
         </div>
       )}
 
-      {/* Admin password modal */}
-      {!isAdminAuthenticated && (
+      {/* Admin password modal overlay */}
+      {activeTab === 'admin' && !isAdminAuthenticated && (
         <div className="modal-overlay">
           <div className="modal-content">
             <div className="modal-header">
