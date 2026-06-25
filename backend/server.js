@@ -300,10 +300,11 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
       return indices;
     };
 
-    const nameCols     = findAll('nombre y apellidos');     // e.g. [1, 12]
-    const roleCols     = findAll('tipo de inscripcion');     // e.g. [8, 19]
-    const golfCols     = findAll('servicios extra golf');    // e.g. [10, 21]
-    const reservaCol   = headers.findIndex((h) => h.includes('tipo reserva'));
+    const nameCols      = findAll('nombre y apellidos');      // e.g. [1, 12]
+    const roleCols      = findAll('tipo de inscripcion');      // e.g. [8, 19]
+    const golfCols      = findAll('servicios extra golf');     // e.g. [10, 21]
+    const licenseCols   = findAll('numero licencia');          // e.g. [7, 18]
+    const reservaCol    = headers.findIndex((h) => h.includes('tipo reserva'));
 
     // Need at least one "nombre y apellidos" column
     if (nameCols.length === 0) {
@@ -339,10 +340,12 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
         if (role !== 'jugador') continue;
 
         const golfServices = parseGolfServices(golfIdx !== -1 ? row[golfIdx] : '');
+        const licenseNumber = licenseCols.length > p ? String(row[licenseCols[p]] || '').trim() : '';
 
         parsedPlayers.push({
           name,
-          golfServices
+          golfServices,
+          licenseNumber
         });
       }
     }
@@ -388,6 +391,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
         existing.name = player.name;
         existing.role = 'jugador';
         existing.golfServices = player.golfServices;
+        existing.licenseNumber = player.licenseNumber || existing.licenseNumber;
         existing.isRegistered = true;
         existing.tempTouched = true;
       } else {
@@ -396,6 +400,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
           name: player.name,
           role: 'jugador',
           golfServices: player.golfServices,
+          licenseNumber: player.licenseNumber || '',
           teamId: null,
           isRegistered: true,
           tempTouched: true
@@ -438,7 +443,7 @@ app.get('/api/export', (req, res) => {
 
   rows.push(['MTDG - Listado de equipos Scramble']);
   rows.push([]);
-  rows.push(['Equipo', 'Integrante', 'Tipo', 'Servicios Golf', 'Estado']);
+  rows.push(['Equipo', 'Integrante', 'Número Licencia', 'Tipo', 'Servicios Golf', 'Estado']);
 
   teams.forEach((team, idx) => {
     const members = team.memberIds
@@ -449,6 +454,7 @@ app.get('/api/export', (req, res) => {
       rows.push([
         `Equipo ${idx + 1}`,
         member.name,
+        member.licenseNumber || '',
         member.role === 'jugador' ? 'Jugador' : 'Acompañante',
         member.golfServices || 'Ninguno',
         member.isRegistered ? 'Activo' : 'Dado de Baja'
@@ -463,9 +469,9 @@ app.get('/api/export', (req, res) => {
     (p) => p.role === 'jugador' && p.isRegistered && !p.teamId
   );
   if (unassigned.length > 0) {
-    rows.push(['Jugadores sin equipo', '', '', '', '']);
+    rows.push(['Jugadores sin equipo', '', '', '', '', '']);
     unassigned.forEach((p) => {
-      rows.push(['', p.name, 'Jugador', p.golfServices || 'Ninguno', 'Activo']);
+      rows.push(['', p.name, p.licenseNumber || '', 'Jugador', p.golfServices || 'Ninguno', 'Activo']);
     });
   }
 
@@ -500,7 +506,7 @@ app.post('/api/admin/verify', (req, res) => {
 
 // ── POST /api/players/manual ──────────────────────────────────────────────
 app.post('/api/players/manual', (req, res) => {
-  const { name, golfServices } = req.body;
+  const { name, golfServices, licenseNumber } = req.body;
   if (!name || !name.trim()) {
     return res.status(400).json({ error: 'El nombre es obligatorio.' });
   }
@@ -517,6 +523,7 @@ app.post('/api/players/manual', (req, res) => {
     name: name.trim(),
     role: 'jugador',
     golfServices: golfServices || 'Ninguno',
+    licenseNumber: licenseNumber ? String(licenseNumber).trim() : '',
     teamId: null,
     isRegistered: true
   };

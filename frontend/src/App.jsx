@@ -54,6 +54,7 @@ function App() {
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [adminPasswordError, setAdminPasswordError] = useState('');
   const [manualPlayerName, setManualPlayerName] = useState('');
+  const [manualPlayerLicense, setManualPlayerLicense] = useState('');
   const [manualPlayerGolfServices, setManualPlayerGolfServices] = useState('Ninguno');
   const [isAddingManualPlayer, setIsAddingManualPlayer] = useState(false);
 
@@ -119,10 +120,10 @@ function App() {
     const selectedIds = getSelectedIdsInForm();
     if (!searchQuery) return players.filter(p => !selectedIds.includes(p.id));
     
-    const query = searchQuery.toLowerCase().trim();
+    const query = searchQuery.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     return players.filter(p => 
       !selectedIds.includes(p.id) && 
-      p.name.toLowerCase().includes(query)
+      p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(query)
     );
   };
 
@@ -388,12 +389,13 @@ function App() {
       const res = await fetch('/api/players/manual', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: manualPlayerName.trim(), golfServices: manualPlayerGolfServices })
+        body: JSON.stringify({ name: manualPlayerName.trim(), golfServices: manualPlayerGolfServices, licenseNumber: manualPlayerLicense.trim() })
       });
       const data = await res.json();
       if (res.ok) {
         showNotification('success', 'Jugador añadido correctamente.');
         setManualPlayerName('');
+        setManualPlayerLicense('');
         setManualPlayerGolfServices('Ninguno');
         fetchData();
       } else {
@@ -416,7 +418,8 @@ function App() {
   // Filtered Attendees for Admin Grid
   const filteredAttendees = allAttendees.filter(att => {
     const searchMatch = att.name.toLowerCase().includes(adminSearch.toLowerCase()) ||
-      (att.golfServices && att.golfServices.toLowerCase().includes(adminSearch.toLowerCase()));
+      (att.golfServices && att.golfServices.toLowerCase().includes(adminSearch.toLowerCase())) ||
+      (att.licenseNumber && att.licenseNumber.toLowerCase().includes(adminSearch.toLowerCase()));
     
     if (!searchMatch) return false;
 
@@ -801,6 +804,16 @@ function App() {
                   />
                 </div>
                 <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label className="form-label">Número de Licencia</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="Ej. 12345..."
+                    value={manualPlayerLicense}
+                    onChange={(e) => setManualPlayerLicense(e.target.value)}
+                  />
+                </div>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                   <label className="form-label">Servicios Extra Golf</label>
                   <select
                     className="form-input"
@@ -964,6 +977,7 @@ function App() {
                     <thead>
                       <tr>
                         <th>Nombre y Apellidos</th>
+                        <th>Número Licencia</th>
                         <th>Tipo de Inscripción</th>
                         <th>Servicios Extra de Golf</th>
                         <th>Equipo Asignado</th>
@@ -973,7 +987,7 @@ function App() {
                     <tbody>
                       {filteredAttendees.length === 0 ? (
                         <tr>
-                          <td colSpan="5" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                          <td colSpan="6" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
                             No se encontraron registros que coincidan con la búsqueda
                           </td>
                         </tr>
@@ -984,6 +998,9 @@ function App() {
                             <tr key={att.id} style={{ opacity: att.isRegistered ? 1 : 0.5 }}>
                               <td style={{ fontWeight: '500', color: att.isRegistered ? '#ffffff' : 'var(--danger)' }}>
                                 {att.name}
+                              </td>
+                              <td style={{ fontFamily: 'monospace', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                                {att.licenseNumber || '-'}
                               </td>
                               <td>
                                 <span className={`role-tag ${att.role}`}>
