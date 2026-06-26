@@ -14,6 +14,11 @@
     "dev:frontend": "cd frontend && npm run dev"
   },
   "dependencies": {
-    "concurrently": "^8.2.2"
+    "@replit/object-storage": "^1.0.0",
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.2.0",
+    "xlsx": "^0.18.5"
   }
 }
