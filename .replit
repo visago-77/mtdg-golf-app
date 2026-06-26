@@ -6,9 +6,13 @@ channel = "stable-24_05"
 [deployment]
 run = ["sh", "-c", "npm start"]
 deploymentTarget = "cloudrun"
+ignorePorts = false
 
-[agent]
-expertMode = true
+[deployment.healthCheck]
+path = "/"
+initialDelaySeconds = 10
+periodSeconds = 5
+failureThreshold = 3
 
 [[ports]]
 localPort = 5000
