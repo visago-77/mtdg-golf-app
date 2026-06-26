@@ -217,7 +217,7 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
     const nameCols    = findAll('nombre y apellidos');
     const roleCols    = findAll('tipo de inscripcion');
     const golfCols    = findAll('servicios extra golf');
-    const licenseCols = findAll('numero licencia');
+    const licenseCols = findAll('licencia');
 
     if (nameCols.length === 0) {
       fs.unlinkSync(filePath);
