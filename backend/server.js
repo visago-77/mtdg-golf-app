@@ -16,6 +16,7 @@ const upload = multer({ dest: path.join(__dirname, 'uploads') });
 
 // ── Healthcheck ─────────────────────────────────────────────────────────────
 app.get('/health', (req, res) => res.status(200).json({ ok: true }));
+app.get('/', (req, res) => res.status(200).json({ ok: true }));
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
