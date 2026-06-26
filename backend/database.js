@@ -1,86 +1,60 @@
-const fs = require('fs');
-const path = require('path');
+const { Client } = require('@replit/object-storage');
 
-const DB_PATH = path.join(__dirname, 'db.json');
+const client = new Client();
+const DB_KEY = 'db.json';
 
-// Initialize database with default schema if it doesn't exist
-function initDB() {
-  if (!fs.existsSync(DB_PATH)) {
-    const defaultData = {
-      players: [],
-      teams: [],
-      undoRequests: []
-    };
-    fs.writeFileSync(DB_PATH, JSON.stringify(defaultData, null, 2), 'utf8');
-  }
-}
+const DEFAULT_DATA = { players: [], teams: [], undoRequests: [] };
 
-// Read database contents
-function readDB() {
-  initDB();
+async function readDB() {
   try {
-    const rawData = fs.readFileSync(DB_PATH, 'utf8');
-    return JSON.parse(rawData);
-  } catch (error) {
-    console.error('Error reading database file, returning default schema:', error);
-    return { players: [], teams: [], undoRequests: [] };
+    const { ok, value } = await client.downloadAsText(DB_KEY);
+    if (!ok || !value) return { ...DEFAULT_DATA };
+    return JSON.parse(value);
+  } catch {
+    return { ...DEFAULT_DATA };
   }
 }
 
-// Write database contents
-function writeDB(data) {
-  try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
-    return true;
-  } catch (error) {
-    console.error('Error writing to database file:', error);
-    return false;
-  }
+async function writeDB(data) {
+  await client.uploadFromText(DB_KEY, JSON.stringify(data, null, 2));
 }
 
-// Helpers for players
-function getPlayers() {
-  const db = readDB();
+async function getPlayers() {
+  const db = await readDB();
   return db.players || [];
 }
 
-function savePlayers(players) {
-  const db = readDB();
+async function savePlayers(players) {
+  const db = await readDB();
   db.players = players;
-  writeDB(db);
+  await writeDB(db);
 }
 
-// Helpers for teams
-function getTeams() {
-  const db = readDB();
+async function getTeams() {
+  const db = await readDB();
   return db.teams || [];
 }
 
-function saveTeams(teams) {
-  const db = readDB();
+async function saveTeams(teams) {
+  const db = await readDB();
   db.teams = teams;
-  writeDB(db);
+  await writeDB(db);
 }
 
-// Helpers for undo requests
-function getUndoRequests() {
-  const db = readDB();
+async function getUndoRequests() {
+  const db = await readDB();
   return db.undoRequests || [];
 }
 
-function saveUndoRequests(requests) {
-  const db = readDB();
+async function saveUndoRequests(requests) {
+  const db = await readDB();
   db.undoRequests = requests;
-  writeDB(db);
+  await writeDB(db);
 }
 
 module.exports = {
-  readDB,
-  writeDB,
-  getPlayers,
-  savePlayers,
-  getTeams,
-  saveTeams,
-  getUndoRequests,
-  saveUndoRequests
+  readDB, writeDB,
+  getPlayers, savePlayers,
+  getTeams, saveTeams,
+  getUndoRequests, saveUndoRequests
 };
