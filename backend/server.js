@@ -264,4 +264,37 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
 
     for (const player of uniquePlayers) {
       const normName = normalizeString(player.name);
-      const existing = existingPlayers.find((p) => norm
+      const existing = existingPlayers.find((p) => normalizeString(p.name) === normName)
+  if (existing) {
+        existing.golfServices = player.golfServices;
+        existing.licenseNumber = player.licenseNumber;
+        existing.isRegistered = true;
+        existing.tempTouched = true;
+      } else {
+        existingPlayers.push({
+          id: generateId('player'),
+          name: player.name,
+          golfServices: player.golfServices,
+          licenseNumber: player.licenseNumber,
+          isRegistered: true,
+          teamId: null,
+          tempTouched: true,
+        });
+      }
+    }
+
+    if (!flush) {
+      existingPlayers = existingPlayers.filter((p) => p.tempTouched || p.teamId);
+    }
+    existingPlayers.forEach((p) => delete p.tempTouched);
+
+    await db.savePlayers(existingPlayers);
+    fs.unlinkSync(filePath);
+    res.json({ message: `${uniquePlayers.length} jugadores procesados.`, count: uniquePlayers.length });
+  } catch (err) {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    res.status(500).json({ error: 'Error procesando el archivo.', details: err.message });
+  }
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
